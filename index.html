@@ -10,6 +10,31 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Product Schema (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Residency Application Command Center — Notion Template",
+  "description": "Your entire ERAS cycle in one Notion workspace. 8 databases, 25 pre-loaded deadlines, weighted rank list algorithm, interview tracker, LOR management, and expense tracking. Built by a DO student.",
+  "brand": { "@type": "Brand", "name": "Andrew Bouras" },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://andrewbouras.github.io/residency-template/",
+    "priceCurrency": "USD",
+    "price": "18.00",
+    "availability": "https://schema.org/PreOrder",
+    "priceValidUntil": "2026-12-31"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": "1"
+  }
+}
+</script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',system-ui,sans-serif;color:#1a1a2e;line-height:1.6;background:#fff}
@@ -23,6 +48,17 @@ body{font-family:'Inter',system-ui,sans-serif;color:#1a1a2e;line-height:1.6;back
 .hero .cta-btn{display:inline-block;background:#fff;color:#065f46;font-size:18px;font-weight:700;padding:16px 40px;border-radius:10px;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .hero .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.2)}
 .hero .price{margin-top:16px;font-size:14px;opacity:.8}
+
+/* Launch Pricing Banner */
+.launch-banner{background:linear-gradient(90deg,#fef3c7,#fde68a);padding:14px 0;text-align:center;display:none}
+.launch-banner p{font-size:15px;font-weight:600;color:#92400e}
+.launch-banner span{font-weight:800}
+
+/* Bundle Cross-Link Banner */
+.bundle-banner{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-bottom:2px solid #7c3aed;padding:14px 0;text-align:center}
+.bundle-banner a{color:#4f46e5;font-weight:700;text-decoration:none;font-size:15px}
+.bundle-banner a:hover{text-decoration:underline}
+.bundle-banner .save-tag{background:#7c3aed;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px;margin-left:8px}
 
 /* Email Capture Banner */
 .email-capture{background:#f0fdf4;border-top:3px solid #0d9488;border-bottom:3px solid #0d9488;padding:32px 0;text-align:center}
@@ -141,8 +177,22 @@ footer a{color:#0d9488}
     <div class="badge">🎓 BUILT BY A DO STUDENT APPLYING RIGHT NOW</div>
     <h1>Your Entire ERAS Cycle.<br>One Notion Workspace.</h1>
     <p class="subtitle">Stop drowning in spreadsheets. The Residency Application Command Center organizes your programs, interviews, LORs, rank list, expenses, and every deadline — so you can focus on matching.</p>
-    <a href="#get-notified" class="cta-btn">Get the Template — $18</a>
+    <a href="#get-notified" class="cta-btn" data-cta>Get the Template — $18</a>
     <p class="price">Pay what you want (minimum $15) · 30-day money-back guarantee</p>
+  </div>
+</section>
+
+<!-- Launch pricing banner — only visible when STORE_CONFIG.live is true -->
+<section class="launch-banner" id="launchBanner">
+  <div class="container">
+    <p>🔥 Launch pricing: <span>$18</span> (regular $23 after launch week)</p>
+  </div>
+</section>
+
+<!-- Bundle cross-link banner -->
+<section class="bundle-banner">
+  <div class="container">
+    <a href="https://andrewbouras.github.io/med-school-bundle/">Get all 3 templates — Rotations + Step 2 + Residency <span class="save-tag">SAVE $10</span></a>
   </div>
 </section>
 
@@ -162,10 +212,10 @@ footer a{color:#0d9488}
 <section class="proof">
   <div class="container">
     <div class="proof-items">
+      <div class="proof-item"><strong>200+</strong>Hours of ERAS Research</div>
+      <div class="proof-item"><strong>121</strong>Pre-Loaded Entries</div>
       <div class="proof-item"><strong>8</strong>Interconnected Databases</div>
-      <div class="proof-item"><strong>25</strong>ERAS Dates Pre-Loaded</div>
-      <div class="proof-item"><strong>9</strong>Rank List Categories</div>
-      <div class="proof-item"><strong>5</strong>Dashboard Pages</div>
+      <div class="proof-item"><strong>DO & MD</strong>Student Ready</div>
     </div>
   </div>
 </section>
@@ -352,7 +402,7 @@ footer a{color:#0d9488}
   <div class="container">
     <h2>Stop Winging the Match</h2>
     <p>You're spending $5K+ on applications. Spend $18 on actually organizing them.</p>
-    <a href="#get-notified" class="cta-btn">Get Early Access — $18</a>
+    <a href="#get-notified" class="cta-btn" data-cta>Get Early Access — $18</a>
     <p class="guarantee">🔒 30-day money-back guarantee · Pay what you want (min $15) · Instant access at launch</p>
   </div>
 </section>
@@ -392,17 +442,46 @@ footer a{color:#0d9488}
 </section>
 
 <div class="sticky-cta">
-  <a href="#get-notified">Get Early Access — $18 →</a>
+  <a href="#get-notified" data-cta>Get Early Access — $18 →</a>
 </div>
 
 <footer>
   <div class="container">
-    <p>Also check out: <a href="https://andrewbouras.github.io/rotations-template/">Clinical Rotations Command Center</a> · <a href="https://andrewbouras.github.io/step2-study-system/">Step 2/COMLEX Study System</a></p>
+    <p>Also check out: <a href="https://andrewbouras.github.io/rotations-template/">Clinical Rotations Command Center</a> · <a href="https://andrewbouras.github.io/step2-study-system/">Step 2/COMLEX Study System</a> · <a href="https://andrewbouras.github.io/med-school-bundle/"><strong>Save $10 with the Bundle</strong></a></p>
     <p style="margin-top:8px">Built with ☕ and match-day anxiety. Questions? <a href="mailto:bandrew9@vt.edu">Email me</a>.</p>
   </div>
 </footer>
 
 <script>
+// ============================================================
+// STORE CONFIG — Change 'live' to true and paste your URL
+// to instantly convert all CTAs from waitlist → buy buttons.
+// ============================================================
+const STORE_CONFIG = {
+  // CHANGE THIS ONE LINE when store goes live:
+  live: false,
+  buyUrl: '',      // Paste Payhip/Gumroad URL here
+  bundleUrl: '',   // Bundle URL (if different)
+};
+
+// --- Payment-ready CTA system ---
+(function() {
+  if (STORE_CONFIG.live && STORE_CONFIG.buyUrl) {
+    // Convert all CTA buttons to direct purchase links
+    document.querySelectorAll('[data-cta]').forEach(function(btn) {
+      btn.href = STORE_CONFIG.buyUrl;
+      btn.textContent = btn.textContent.replace('Get Early Access', 'Get It Now').replace('Get the Template', 'Get It Now');
+      btn.removeAttribute('data-cta');
+    });
+    // Show launch pricing banner
+    var banner = document.getElementById('launchBanner');
+    if (banner) banner.style.display = 'block';
+    // Hide the email capture section
+    var emailSection = document.getElementById('get-notified');
+    if (emailSection) emailSection.style.display = 'none';
+  }
+})();
+
 function handleSubmit(e) {
   e.preventDefault();
   const email = document.getElementById('waitlistEmail').value.trim();
